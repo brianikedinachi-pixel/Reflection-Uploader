@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: unum-sint-reflection-uploader
+    runtime: docker
+    plan: starter            # must be a paid, always-on plan: free plans sleep and miss the 1 a.m. check
+    healthCheckPath: /health
+    disk:
+      name: data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: DB_PATH
+        value: /data/app.db
+      - key: TIMEZONE
+        value: Africa/Lagos
+      - key: DRY_RUN
+        value: "true"        # change to false only after you have watched one real post
+      - key: SITE_BASE_URL
+        value: https://unumsint.com
+      - key: SITE_EMAIL
+        sync: false          # type these in Render's dashboard, never in this file
+      - key: SITE_PASSWORD
+        sync: false
+      - key: DASHBOARD_USER
+        value: admin
+      - key: DASHBOARD_PASSWORD
+        sync: false
+      - key: GOOGLE_TOKEN_JSON
+        sync: false          # paste the whole contents of token.json
